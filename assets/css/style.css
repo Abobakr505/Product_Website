@@ -1,0 +1,303 @@
+
+
+
+@font-face {
+
+    font-family: ExpoArabic;
+
+    src: url(../fonts/ExpoArabic-Book.ttf);
+}
+
+/* خطوط عامة */
+:root {
+  --bg: #f0f7f9; /* خلفية هادئة أزرق فاتح */
+  --card: #ffffff;
+  --muted: #7a8a99; /* رمادي ناعم */
+  --accent: #4db6ac; /* أخضر نعناعي هادئ */
+  --accent-2: #00897b; /* أخضر أعمق قليلاً */
+  --shadow: 0 10px 35px rgba(0, 0, 0, 0.05); /* ظل ناعم */
+  --radius: 24px; /* حواف أكثر انحناءً لمظهر أجمل */
+  --transition: all 0.4s ease-in-out; /* انتقال أنعم */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ExpoArabic, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, #e0f7fa 0%, var(--bg) 100%); /* تدرج هادئ */
+  color: #102a43; /* لون نص أغمق قليلاً للوضوح */
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1200px; /* أوسع قليلاً لمساحة أفضل */
+  margin: 48px auto;
+  padding: 24px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  background: var(--card);
+  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  align-items: center;
+  transition: var(--transition);
+  border: 1px solid rgba(0, 137, 123, 0.1); /* حدود خفيفة لتعزيز الجمال */
+}
+
+.card:hover {
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+  transform: translateY(-5px); /* تأثير رفع عند التحويم */
+}
+
+/* Media (الصورة) */
+.media {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   position: relative;
+ }
+.product-image {
+  width: 100%;
+  max-width: 450px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
+  transform: scale(1);
+}
+
+.product-image:hover {
+  transform: scale(1.08) rotate(2deg); /* تأثير تكبير ودوران خفيف للجمال */
+}
+
+/* المحتوى */
+.content { 
+  padding: 8px; 
+}
+.product-title {
+  font-size: 2.2rem;
+  margin: 0 0 10px;
+  color: var(--accent-2);
+  opacity: 0;
+  animation: fadeIn 1.2s ease-in-out forwards;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); /* ظل نص خفيف */
+}
+
+.subtitle { 
+  color: var(--muted); 
+  margin: 0 0 20px; 
+  font-style: italic; /* إيطالي لمظهر أنيق */ 
+  line-height: 1.8;
+}
+
+.price-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 14px;
+  background: rgba(240, 247, 249, 0.8); /* خلفية خفيفة */
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.price { font-size: 1.2rem; color: var(--accent-2); font-weight: bold; }
+
+.btn {
+  border: 0;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+  font-size: 1rem;
+}
+
+.btn.whatsapp {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  color: white;
+  box-shadow: 0 10px 20px rgba(77, 182, 172, 0.2);
+  font-family: ExpoArabic;
+}
+
+.btn.whatsapp:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 15px 30px rgba(77, 182, 172, 0.3);
+}
+
+h2 { margin-top: 10px; color: var(--accent-2); font-size: 1.6rem; }
+h3 { color: var(--accent); font-size: 1.3rem; }
+
+.description {
+  color: #334d6e;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeIn 1.8s ease-in-out forwards;
+  font-size: 1.05rem;
+}
+
+.benefits {
+  list-style: none;
+  margin-left: 0;
+  padding: 0;
+}
+
+.benefits li {
+  color: var(--muted);
+  margin-bottom: 12px;
+  position: relative;
+  padding-right: 35px;
+  opacity: 0;
+  animation: fadeIn 2.2s ease-in-out forwards;
+  font-size: 1rem;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.benefits li:hover {
+  color: var(--accent-2);
+  transform: translateX(5px); /* تأثير حركة عند التحويم */
+}
+
+.benefits li::before {
+  content: "\f058"; /* أيقونة تحقق من Font Awesome */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  position: absolute;
+  right: 0;
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+
+.more summary {
+  color: var(--accent);
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more .icon {
+  transition: transform 0.3s ease;
+}
+
+.more[open] .icon {
+  transform: rotate(180deg);
+}
+
+.more-content {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.more.show .more-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 16px 8px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+}
+.title-contact{
+  font-size: 1.2rem;
+  color: var(--accent-2);
+  margin-bottom: 8px;
+
+}
+
+.social-icons {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.social-icons a {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  text-decoration: none;
+}
+
+.social-icons a:hover {
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+/* ألوان لكل منصة */
+.social-icons a.email { background: #e74c3c; }       /* أحمر */
+.social-icons a.whatsapp { background: #25D366; }    /* أخضر واتساب */
+.social-icons a.facebook { background: #1877F2; }    /* أزرق فيسبوك */
+.social-icons a.instagram { 
+  background: radial-gradient(circle at 30% 30%, #feda75, #d62976, #962fbf, #4f5bd5);
+} /* انستجرام */
+.social-icons a.telegram { background: #0088cc; }    /* أزرق تيليجرام */
+
+/* تأثيرات الرسوم المتحركة */
+@keyframes fadeIn {
+  from {
+     opacity: 0; transform: translateY(15px); 
+  }
+  to { 
+    opacity: 1; transform: translateY(0);
+   }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .card { 
+    grid-template-columns: 1fr;
+   }
+  .product-image { 
+    max-width: 350px;
+   }
+  .product-title { 
+    font-size: 1.8rem;
+   }
+    .price-cta {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 420px) {
+  .container {
+     padding: 16px; margin: 24px auto;
+   }
+  .product-image { 
+    max-width: 280px;
+   }
+  .btn { 
+    padding: 12px 16px; font-size: 0.95rem;
+   }
+  .price-cta {
+    flex-direction: column;
+  }
+}
